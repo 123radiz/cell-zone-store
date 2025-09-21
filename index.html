@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cell Zone - Accesorios para Celular</title>
+    <!-- Incluir Tailwind CSS desde CDN para un diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Incluir Font Awesome para los iconos de hamburguesa, WhatsApp y el brillo -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Cargar la fuente Inter de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilos para el menú de navegación hamburguesa */
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        /* Estilos para el botón de navegación activo */
+        .nav-link.active-link {
+            border-bottom: 2px solid #3b82f6;
+            font-weight: 600;
+        }
+        /* Estilos para las tarjetas de productos */
+        .product-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Estilos para el modal */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Sección de la Cabecera y Navegación -->
+    <header class="bg-white shadow-md fixed top-0 w-full z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#inicio" class="text-xl font-bold text-gray-900">Cell Zone</a>
+
+            <!-- Menú de navegación principal (visible en escritorio) -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#inicio" class="nav-link p-2 hover:text-blue-600 transition-colors">Inicio</a>
+                <a href="#productos" class="nav-link p-2 hover:text-blue-600 transition-colors">Productos</a>
+                <a href="#contacto" class="nav-link p-2 hover:text-blue-600 transition-colors">Contacto</a>
+            </div>
+
+            <!-- Botón de menú hamburguesa (visible en móviles) -->
+            <button id="menu-button" class="md:hidden p-2 rounded-full text-gray-600 hover:bg-gray-200 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </nav>
+
+        <!-- Menú móvil (oculto por defecto) -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-3/4 bg-white shadow-xl flex flex-col items-center justify-center space-y-8 z-40 md:hidden">
+            <button id="close-menu-button" class="absolute top-4 right-4 text-gray-600 hover:text-gray-900 text-2xl focus:outline-none">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <a href="#inicio" class="mobile-nav-link text-2xl font-semibold text-gray-800 hover:text-blue-600 transition-colors">Inicio</a>
+            <a href="#productos" class="mobile-nav-link text-2xl font-semibold text-gray-800 hover:text-blue-600 transition-colors">Productos</a>
+            <a href="#contacto" class="mobile-nav-link text-2xl font-semibold text-gray-800 hover:text-blue-600 transition-colors">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Sección de Inicio -->
+    <section id="inicio" class="pt-16 relative bg-gray-900 text-white flex items-center justify-center text-center overflow-hidden" style="min-height: 100vh;">
+        <!-- Imagen de portada con estilo realista -->
+        <img src="https://images.unsplash.com/photo-1542435503-956c469947f6?fit=crop&w=1920&q=80" alt="Accesorios modernos para celular" class="absolute inset-0 w-full h-full object-cover opacity-60">
+        <div class="container mx-auto px-4 py-16 relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Bienvenido a Cell Zone</h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8 opacity-90">Los mejores accesorios para tu celular, desde fundas elegantes hasta la última tecnología en cargadores y audífonos.</p>
+            <a href="#productos" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300">Ver Productos</a>
+        </div>
+    </section>
+
+    <!-- Sección de Productos -->
+    <section id="productos" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-10 text-gray-900">Nuestros Productos</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                <!-- Tarjeta de Producto 1 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200" data-product-name="Cable de Carga Rápida">
+                    <img src="https://i.postimg.cc/bd1WtSDc/1-1.jpg" alt="Cable de Carga Rápida" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="text-md font-semibold text-gray-900 mb-1">Cable de Carga Rápida</h3>
+                        <p class="text-gray-600 text-sm">Experimenta una carga ultrarrápida que no te detiene...</p>
+                        <span class="block mt-3 text-xl font-bold text-blue-600">$150</span>
+                        <button class="generate-description-btn mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-full text-sm transition-colors">✨ Generar Descripción</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Producto 2 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200" data-product-name="Protector de Pantalla">
+                    <img src="https://i.postimg.cc/ns5gvvGZ/31-bh-QHr-Aa-L.jpg" alt="Protector de Pantalla" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="text-md font-semibold text-gray-900 mb-1">Protector de Pantalla</h3>
+                        <p class="text-gray-600 text-sm">Protege tu celular con la máxima resistencia y claridad...</p>
+                        <span class="block mt-3 text-xl font-bold text-blue-600">$80</span>
+                        <button class="generate-description-btn mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-full text-sm transition-colors">✨ Generar Descripción</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Producto 3 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200" data-product-name="Auriculares Inalámbricos">
+                    <img src="https://i.postimg.cc/Y4jTGXgb/31-CQao-Kyp-L.jpg" alt="Auriculares Inalámbricos" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="text-md font-semibold text-gray-900 mb-1">Auriculares Inalámbricos</h3>
+                        <p class="text-gray-600 text-sm">Sumérgete en un mundo de sonido impecable...</p>
+                        <span class="block mt-3 text-xl font-bold text-blue-600">$350</span>
+                        <button class="generate-description-btn mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-full text-sm transition-colors">✨ Generar Descripción</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Producto 4 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200" data-product-name="Adaptador de Corriente">
+                    <img src="https://i.postimg.cc/tnGccpcM/61-IJMmn-EZv-L-SL1500.jpg" alt="Adaptador de Corriente" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="text-md font-semibold text-gray-900 mb-1">Adaptador de Corriente</h3>
+                        <p class="text-gray-600 text-sm">Simplifica tu vida y carga múltiples dispositivos a la vez...</p>
+                        <span class="block mt-3 text-xl font-bold text-blue-600">$200</span>
+                        <button class="generate-description-btn mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-full text-sm transition-colors">✨ Generar Descripción</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Producto 5 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200" data-product-name="Batería Externa">
+                    <img src="https://i.postimg.cc/NKdW0hyK/61u3-RJUDhu-L.jpg" alt="Batería Externa" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="text-md font-semibold text-gray-900 mb-1">Batería Externa</h3>
+                        <p class="text-gray-600 text-sm">Nunca te quedes sin batería de nuevo...</p>
+                        <span class="block mt-3 text-xl font-bold text-blue-600">$450</span>
+                        <button class="generate-description-btn mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-full text-sm transition-colors">✨ Generar Descripción</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Producto 6 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200" data-product-name="Kit de Carga Rápida">
+                    <img src="https://i.postimg.cc/2bZJTV0W/EP-T6530-NBEGCA-1.jpg" alt="Kit de Carga Rápida" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="text-md font-semibold text-gray-900 mb-1">Kit de Carga Rápida</h3>
+                        <p class="text-gray-600 text-sm">Obtén la combinación perfecta para una carga eficiente...</p>
+                        <span class="block mt-3 text-xl font-bold text-blue-600">$300</span>
+                        <button class="generate-description-btn mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-full text-sm transition-colors">✨ Generar Descripción</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Producto 7 -->
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200" data-product-name="Funda Protectora Transparente">
+                    <img src="https://i.postimg.cc/QKgzGvGx/wd-115f.jpg" alt="Funda Protectora Transparente" class="w-full h-48 object-cover">
+                    <div class="p-4 text-center">
+                        <h3 class="text-md font-semibold text-gray-900 mb-1">Funda Protectora Transparente</h3>
+                        <p class="text-gray-600 text-sm">Presume el diseño original de tu smartphone mientras lo mantienes a salvo...</p>
+                        <span class="block mt-3 text-xl font-bold text-blue-600">$120</span>
+                        <button class="generate-description-btn mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-full text-sm transition-colors">✨ Generar Descripción</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="py-12 bg-gray-900 text-white text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold mb-5">Contáctanos</h2>
+            <p class="text-md mb-6 opacity-90 max-w-2xl mx-auto">Para cualquier pregunta, pedido o consulta, no dudes en contactarnos a través de WhatsApp. ¡Estamos listos para ayudarte!</p>
+            <a href="https://wa.me/5615864343?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20sus%20productos." target="_blank" class="inline-flex items-center space-x-2 bg-green-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300">
+                <i class="fab fa-whatsapp text-xl"></i>
+                <span>Enviar Mensaje de WhatsApp</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-800 text-gray-400 py-4 text-center text-sm">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2024 Cell Zone. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para mostrar la descripción generada -->
+    <div id="description-modal" class="fixed inset-0 hidden items-center justify-center p-4 z-50 modal-overlay">
+        <div class="bg-white rounded-xl p-6 shadow-2xl max-w-sm w-full mx-auto relative transform transition-all duration-300 scale-95 opacity-0">
+            <button id="close-modal" class="absolute top-3 right-3 text-gray-400 hover:text-gray-800 focus:outline-none">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div id="modal-content">
+                <h3 class="text-xl font-bold mb-3 text-gray-800">Descripción Generada</h3>
+                <div id="modal-text" class="text-gray-600 leading-relaxed text-sm"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script para la funcionalidad del menú y enlaces, y la integración de Gemini -->
+    <script>
+        const menuButton = document.getElementById('menu-button');
+        const closeMenuButton = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+        const sections = document.querySelectorAll('section');
+        const generateDescriptionButtons = document.querySelectorAll('.generate-description-btn');
+        const descriptionModal = document.getElementById('description-modal');
+        const closeModalButton = document.getElementById('close-modal');
+        const modalContent = document.getElementById('modal-text');
+
+        // Función para abrir y cerrar el menú móvil
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Cerrar el menú al hacer clic en un enlace de navegación
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) {
+                    mobileMenu.classList.remove('active');
+                }
+            });
+        });
+
+        // Función para activar el enlace de navegación al hacer scroll
+        function updateActiveLink() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if (link.href.includes(current)) {
+                    link.classList.add('active-link');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveLink);
+        document.addEventListener('DOMContentLoaded', updateActiveLink);
+
+        // Lógica de la API de Gemini
+        const API_KEY = "";
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=" + API_KEY;
+
+        async function generateDescription(productName) {
+            // Mostrar estado de carga
+            modalContent.innerHTML = `<div class="text-center"><i class="fas fa-spinner fa-spin text-4xl text-blue-500"></i><p class="mt-4 text-gray-500">Generando descripción...</p></div>`;
+            showModal();
+
+            const userPrompt = `Eres un experto en marketing para tiendas de tecnología. Genera una descripción de producto corta (máximo 60 palabras), creativa y persuasiva para un accesorio de celular. El producto se llama "${productName}". La descripción debe ser optimista y destacar los beneficios para el cliente. No incluyas un precio.`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                tools: [{ "google_search": {} }],
+            };
+
+            let attempts = 0;
+            const maxAttempts = 3;
+            const baseDelay = 1000;
+
+            while (attempts < maxAttempts) {
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 401) {
+                            // Manejo de error de autenticación 401
+                            modalContent.innerHTML = `<p class="text-red-500 font-bold">Error de Autenticación:</p><p class="text-red-500">La clave de API no es válida o no está configurada correctamente.</p>`;
+                            return;
+                        }
+                        if (response.status === 429) {
+                            const delay = baseDelay * (2 ** attempts);
+                            await new Promise(res => setTimeout(res, delay));
+                            attempts++;
+                            continue;
+                        } else {
+                            throw new Error(`Error HTTP: ${response.status}`);
+                        }
+                    }
+
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (text) {
+                        modalContent.innerHTML = `<p class="text-gray-700">${text}</p>`;
+                    } else {
+                        modalContent.innerHTML = `<p class="text-red-500">No se pudo generar la descripción. Inténtalo de nuevo.</p>`;
+                    }
+                    return;
+
+                } catch (error) {
+                    console.error("Error al llamar a la API de Gemini:", error);
+                    modalContent.innerHTML = `<p class="text-red-500">Error: No se pudo conectar con el servicio. Por favor, revisa la consola.</p>`;
+                    return;
+                }
+            }
+        }
+
+        // Manejador de eventos para los botones de descripción
+        generateDescriptionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const productCard = button.closest('.product-card');
+                const productName = productCard.dataset.productName;
+                generateDescription(productName);
+            });
+        });
+
+        // Funciones para mostrar y ocultar el modal
+        function showModal() {
+            descriptionModal.classList.remove('hidden');
+            descriptionModal.classList.add('flex');
+            setTimeout(() => {
+                descriptionModal.querySelector('div').classList.remove('scale-95', 'opacity
